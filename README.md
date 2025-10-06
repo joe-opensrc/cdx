@@ -3,6 +3,9 @@
 A Hideously Functional⁽™⁾ suite of small tweaks to cd, pushd, mkdir\
 + some fzf uix stuff I find useful.
 
+Note the quality isn't really production-ready\
+so YMMV; USE-ASIS / NO-WARRANTY, etc... ;D
+
 ###  mdx:
 
     mkdir with a simple user prompt;
