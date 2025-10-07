@@ -4,10 +4,6 @@ groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
 source "${groot}/mkdir.sh"
 source "${groot}/pushd.sh"
 
-# if you feel brave ;)
-# uncomment this:
-# alias cd="cdx"
-
 # cd-extended function
 cdx () {
 
