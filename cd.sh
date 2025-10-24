@@ -5,39 +5,33 @@ source "${groot}/mkdir.sh"
 source "${groot}/pushd.sh"
 
 # cd-extended function
-cdx () {
+cannonPath(){
 
-  # user specified destination
-  local dst="${1:-${HOME}}"
-  # handle '~/path'
-  local dreal="${dst/~/${HOME}}"
-  [[ "${dst}" == "-" ]] && dst="${OLDPWD}";
-  # if dst doesn't exist and isn't the special variable '-'
-  if [[ ! -e "${dreal}" ]]
-  then
+  local retPath=""
 
-    # ask user if they wish to create it first
-    mdx "${dst}"
+  case "${1}" in
+    -) retPath="${OLDPWD}";;
+    ~) retPath="${HOME}";;
+    *) retPath="${1}";;
+  esac
+  
+  realpath "${retPath}"
 
-    # abort if user aborted ;)
-    if [[ ${?} -eq 9 ]]
-    then
-      echo "cd: aborted!" >&2
-      return 9
-    fi
-  # otherwise if the dst is /not/ a dir
-  elif [[ ! -d "${dreal}" ]]
-  then
-
-    # get the dirname of this "non-dir" object
-    dst="$( dirname ${dreal} )"
-
-  fi
-
-  # pushd into the dst;
-  pdx "${dst}"
 }
 
+cdx(){
+  # set -x
+  local cpath=$( cannonPath "${1}" )
+  if [[ ! -d "${cpath}" ]]
+  then
+    mdx "${cpath}"
+  fi
+  # set+x
+  if [[ $? -eq 0 ]]
+  then
+    builtin cd "${1}"
+  fi
+}
 
 function zd () {
 
