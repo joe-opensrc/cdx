@@ -22,14 +22,19 @@ cannonPath(){
 cdx(){
   # set -x
   local cpath=$( cannonPath "${1}" )
-  if [[ ! -d "${cpath}" ]]
+  if [[ -e "${cpath}" ]]
   then
+    if [[ ! -d "${cpath}" ]]
+    then
+      cpath=$( dirname "${cpath}" )
+    fi
+  else
     mdx "${cpath}"
   fi
   # set+x
   if [[ $? -eq 0 ]]
   then
-    builtin cd "${1}"
+    builtin cd "${cpath}"
   fi
 }
 
