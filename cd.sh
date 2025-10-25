@@ -10,9 +10,9 @@ cannonPath(){
   local retPath=""
 
   case "${1}" in
-    -) retPath="${OLDPWD}";;
-    ~) retPath="${HOME}";;
-    *) retPath="${1}";;
+    -)    retPath="${OLDPWD}";;
+    ~|'') retPath="${HOME}";;
+    *)    retPath="${1}";;
   esac
   
   realpath "${retPath}"
