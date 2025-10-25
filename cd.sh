@@ -15,7 +15,7 @@ cannonPath(){
     *)    retPath="${1}";;
   esac
   
-  realpath "${retPath}"
+  realpath -qms "${retPath}"
 
 }
 
