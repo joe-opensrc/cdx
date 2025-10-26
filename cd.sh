@@ -4,7 +4,6 @@ groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
 source "${groot}/mkdir.sh"
 source "${groot}/pushd.sh"
 
-# cd-extended function
 cannonPath(){
 
   local retPath=""
@@ -19,6 +18,7 @@ cannonPath(){
 
 }
 
+# cd-extended function
 cdx(){
   # set -x
   local cpath=$( cannonPath "${1}" )
