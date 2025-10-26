@@ -1,47 +1,35 @@
 #!/bin/bash
 
 groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
 source "${groot}/mkdir.sh"
 source "${groot}/pushd.sh"
 
 # cd-extended function
-cdx () {
-
-  # user specified destination
-  local dst="${1:-${HOME}}"
-  # handle '~/path'
-  local dreal="${dst/~/${HOME}}"
-  [[ "${dst}" == "-" ]] && dst="${OLDPWD}";
-  # if dst doesn't exist and isn't the special variable '-'
-  if [[ ! -e "${dreal}" ]]
+cdx(){
+  # set -x
+  local cpath=$( cannonPath "${1:-${HOME}}" )
+  if [[ -e "${cpath}" || -L "${cpath}" ]]
   then
-
-    # ask user if they wish to create it first
-    mdx "${dst}"
-
-    # abort if user aborted ;)
-    if [[ ${?} -eq 9 ]]
+    if [[ ! -d "${cpath}" ]]
     then
-      echo "cd: aborted!" >&2
-      return 9
+      cpath=$( dirname "${cpath}" )
     fi
-  # otherwise if the dst is /not/ a dir
-  elif [[ ! -d "${dreal}" ]]
-  then
-
-    # get the dirname of this "non-dir" object
-    dst="$( dirname ${dreal} )"
-
+  else
+    mdx "${cpath}"
   fi
-
-  # pushd into the dst;
-  pdx "${dst}"
+  # set+x
+  if [[ $? -eq 0 ]]
+  then
+    pdx "${cpath}"
+  fi
 }
-
 
 function zd () {
 
   # get destination from ${DIRSTACK[@]} via fzf
+  # local dst=$( cannonPath "${1}" )
   local dst="$(
          dirs -v | \
            fzf -q "${1}" \
@@ -50,30 +38,11 @@ function zd () {
              --cycle +m -s -e \
              --reverse | \
            cut -d' ' -f 4-
-      )";
+       )";
 
   # if user supplies a dst try and cdx into it
   if [[ -n "${dst}" ]]
   then
    cdx "${dst}"
   fi
-}
-
-function zdd() {
-
-  # use fzf to delete entries in ${DIRSTACK[@]}
-  # uses the indices returned by 'dirs -v'
-  for i in $(
-    dirs -v | \
-      fzf --bind "alt-space:toggle-all,alt-a:toggle-all,alt-d:deselect-all,alt-q:abort,alt-s:toggle" \
-        --header 'zdd - delete entries' \
-        --cycle \
-        --smart-case \
-        --reverse --tac \
-        -m -s -e --tac | \
-      cut -d' ' -f 2
-  )
-  do
-    popd +${i} &>/dev/null
-  done
 }

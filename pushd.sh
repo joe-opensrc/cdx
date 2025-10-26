@@ -1,5 +1,9 @@
 #!/bin/bash
 
+groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
+
 # pushd allows duplicates to be added to ${DIRSTACK[@]}
 # this stops that ;)
 
@@ -7,23 +11,7 @@
 pdx(){
 
   # user specified destination
-  local dst="${1}"
-  dst="${dst/~/${HOME}}"
-
-  IFS=$'\n'
-
-  # reqd cos: weird shell quote issue?
-  # if no dst specified; set '~' with current dir as fallback
-  [[ -z "${dst}" ]] && dst="${HOME:-.}"
-  # don't try and "realpath" special variable '-"
-  if [[ "${dst}" == "-" ]]
-  then
-    # todo: find a better way to handle these quoting issues
-    dst="${dst/-/$OLDPWD}"
-  else
-    # fullpath; keep it real ;)
-    dreal="$( realpath ${dst} 2>/dev/null )"
-  fi
+  local dst=$( cannonPath "${1}" )
 
   # check DIRSTACK array for existing entry
   for i in "${!DIRSTACK[@]}"
@@ -33,7 +21,7 @@ pdx(){
     d="${DIRSTACK[${i}]}"
 
     # if found; ie. entry already in the set;
-    if [[ "${d}" == "${dreal}" ]]
+    if [[ "${d}" == "${dst}" ]]
     then
       # pushd to numbered entry in DIRSTACK
       # and exit
@@ -49,3 +37,21 @@ pdx(){
   IFS=$' \t\n'
 }
 
+function zdd() {
+
+  # use fzf to delete entries in ${DIRSTACK[@]}
+  # uses the indices returned by 'dirs -v'
+  for i in $(
+    dirs -v | \
+      fzf --bind "alt-space:toggle-all,alt-a:toggle-all,alt-d:deselect-all,alt-q:abort,alt-s:toggle" \
+        --header 'zdd - delete entries' \
+        --cycle \
+        --smart-case \
+        --reverse --tac \
+        -m -s -e --tac | \
+      cut -d' ' -f 2
+  )
+  do
+    popd +${i} &>/dev/null
+  done
+}

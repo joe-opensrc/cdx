@@ -1,38 +1,29 @@
 #!/bin/bash
 
-# mdx: prompt the user for a path, then create it with 'mkdir -p' 
+groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
+
 mdx(){
 
-  IFS=$'\n'
-  
-  # user specified destination
-  local dst="${1}"
-  local akey=$'\n'  
+  local cpath=$( cannonPath "${1}" )
+  local ans=""
 
-  # if dst is specified + doesn't exist
-  if [[ -n "${dst}" ]]
+  if [[ ! -d "${cpath}" ]]
   then
-    # local dreal="$( realpath ${dst} 2>/dev/null )"
-    local dreal="${dst/#~/${HOME}}"
-    if [[ ! -e "${dreal}" ]]
+    echo -ne "mkdir?: \"${cpath}\" \n" >&2
+
+    read -s -N1 ans
+    if [[ "${ans}" == $'\n' ]]
     then
-      # prompt user to continue
-      echo -ne "mkdir?: \"${dst}\"  \n(<enter> to accept; <any> to abort)\n" >&2
-      read -s -N1 ans 
-
-      # if user hits defined "accept" key
-      # defaults to <Enter>
-      if [[ "$ans" != "${akey}" ]]
-      then
-        echo 'mdx: aborted!' >&2
-        return 9
-      fi
-
-      # create the path
-      mkdir -p "${dreal}"
+      mkdir -vp "${cpath}" 
+    else
+      echo -n "cancelled." >&2
+      return 1 
     fi
+  else
+    echo "dir already exists: '${cpath}'" >&2
   fi
 
-  IFS=$' \t\n'
-
+  return 0
 }

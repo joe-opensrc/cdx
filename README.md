@@ -5,6 +5,14 @@ cd, pushd, mkdir and some fzf uix stuff I find useful.
 
 Comes AS-IS, eg. with no warranty, etc... ;D
 
+### Install
+
+```bash
+  cd /some/path
+  git clone https://github.com/joe-opensrc/cdx
+  source /some/path/to/cdx/cdx.sh
+```
+
 ###  mdx:
 
     - mkdir with a simple user prompt;
