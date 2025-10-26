@@ -9,7 +9,7 @@ source "${groot}/pushd.sh"
 # cd-extended function
 cdx(){
   # set -x
-  local cpath=$( cannonPath "${1:-~}" )
+  local cpath=$( cannonPath "${1:-${HOME}}" )
   if [[ -e "${cpath}" || -L "${cpath}" ]]
   then
     if [[ ! -d "${cpath}" ]]
