@@ -37,3 +37,21 @@ pdx(){
   IFS=$' \t\n'
 }
 
+function zdd() {
+
+  # use fzf to delete entries in ${DIRSTACK[@]}
+  # uses the indices returned by 'dirs -v'
+  for i in $(
+    dirs -v | \
+      fzf --bind "alt-space:toggle-all,alt-a:toggle-all,alt-d:deselect-all,alt-q:abort,alt-s:toggle" \
+        --header 'zdd - delete entries' \
+        --cycle \
+        --smart-case \
+        --reverse --tac \
+        -m -s -e --tac | \
+      cut -d' ' -f 2
+  )
+  do
+    popd +${i} &>/dev/null
+  done
+}
