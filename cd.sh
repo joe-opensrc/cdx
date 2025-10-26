@@ -29,6 +29,7 @@ cdx(){
 function zd () {
 
   # get destination from ${DIRSTACK[@]} via fzf
+  # local dst=$( cannonPath "${1}" )
   local dst="$(
          dirs -v | \
            fzf -q "${1}" \
@@ -37,7 +38,7 @@ function zd () {
              --cycle +m -s -e \
              --reverse | \
            cut -d' ' -f 4-
-      )";
+       )";
 
   # if user supplies a dst try and cdx into it
   if [[ -n "${dst}" ]]
