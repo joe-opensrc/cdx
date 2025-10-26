@@ -1,22 +1,10 @@
 #!/bin/bash
 
 groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
 source "${groot}/mkdir.sh"
 source "${groot}/pushd.sh"
-
-cannonPath(){
-
-  local retPath=""
-
-  case "${1}" in
-    -)    retPath="${OLDPWD}";;
-    ~|'') retPath="${HOME}";;
-    *)    retPath="${1}";;
-  esac
-  
-  realpath -qms "${retPath}"
-
-}
 
 # cd-extended function
 cdx(){

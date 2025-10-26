@@ -1,5 +1,9 @@
 #!/bin/bash
 
+groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
+
 # pushd allows duplicates to be added to ${DIRSTACK[@]}
 # this stops that ;)
 

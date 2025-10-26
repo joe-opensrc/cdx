@@ -1,5 +1,9 @@
 #!/bin/bash
 
+groot="$( dirname $( realpath ${BASH_SOURCE[0]} ) )"
+
+source "${groot}/common.sh"
+
 mdx(){
 
   local cpath=$( cannonPath "${1}" )
