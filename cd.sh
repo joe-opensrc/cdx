@@ -22,7 +22,7 @@ cannonPath(){
 cdx(){
   # set -x
   local cpath=$( cannonPath "${1}" )
-  if [[ -e "${cpath}" ]]
+  if [[ -e "${cpath}" || -L "${cpath}" ]]
   then
     if [[ ! -d "${cpath}" ]]
     then
