@@ -22,7 +22,7 @@ cdx(){
   # set+x
   if [[ $? -eq 0 ]]
   then
-    builtin cd "${cpath}"
+    pdx "${cpath}"
   fi
 }
 
