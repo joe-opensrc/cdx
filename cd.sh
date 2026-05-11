@@ -37,7 +37,7 @@ function zd () {
              --header 'zd -- switchto' \
              --cycle +m -s -e \
              --reverse | \
-           cut -d' ' -f 4-
+           sed -e 's/^\s\+[0-9]\+\s\+//'
        )";
 
   # if user supplies a dst try and cdx into it
